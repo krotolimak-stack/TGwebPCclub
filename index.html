@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПК Клуб "CyberSpace"</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение скрипта Telegram Web App -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые стили */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Темно-серый фон */
+            color: #e5e7eb; /* Светло-серый текст */
+        }
+        /* Стили для скроллбара */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b; /* Желтый цвет */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fbbf24; /* Более светлый желтый при наведении */
+        }
+        /* Убираем стрелки у input[type=number] */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="root" class="min-h-screen w-full">
+        <!-- Шапка -->
+        <header class="bg-gray-900/80 backdrop-blur-sm sticky top-0 z-50 border-b border-amber-500/20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex-shrink-0">
+                        <a href="#" class="text-2xl font-bold text-amber-400">CyberSpace</a>
+                    </div>
+                    <nav class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#tariffs" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Тарифы</a>
+                            <a href="#location" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Где мы?</a>
+                            <a href="#register" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Регистрация</a>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+            <!-- Секция приветствия -->
+            <section class="text-center mb-20">
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 to-yellow-500">
+                        Погрузись в мир игр
+                    </span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                    Мощные ПК, топовая периферия и незабываемая атмосфера ждут тебя в клубе CyberSpace. Забронируй свое место прямо сейчас!
+                </p>
+            </section>
+
+            <!-- Секция тарифов -->
+            <section id="tariffs" class="mb-20 scroll-mt-20">
+                <h2 class="text-3xl font-bold text-center mb-10 text-amber-400">Наши тарифы</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Карточка тарифа 1 -->
+                    <div class="bg-gray-800 rounded-lg shadow-lg p-6 transform hover:scale-105 transition-transform duration-300 border border-gray-700">
+                        <h3 class="text-xl font-bold text-amber-300 mb-2">Стандарт</h3>
+                        <p class="text-4xl font-extrabold mb-4">100₽<span class="text-lg font-normal text-gray-400">/час</span></p>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Intel Core i5 / Ryzen 5</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>NVIDIA RTX 3060</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>16 GB RAM DDR4</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Монитор 24" 144Hz</li>
+                        </ul>
+                    </div>
+                    <!-- Карточка тарифа 2 (Выделенная) -->
+                    <div class="bg-gray-800 rounded-lg shadow-lg p-6 transform hover:scale-105 transition-transform duration-300 border-2 border-amber-400 relative">
+                        <div class="absolute top-0 right-0 -mt-3 mr-3 bg-amber-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full">ПОПУЛЯРНЫЙ</div>
+                        <h3 class="text-xl font-bold text-amber-300 mb-2">VIP</h3>
+                        <p class="text-4xl font-extrabold mb-4">150₽<span class="text-lg font-normal text-gray-400">/час</span></p>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Intel Core i7 / Ryzen 7</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>NVIDIA RTX 4070</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>32 GB RAM DDR5</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Монитор 27" 240Hz</li>
+                        </ul>
+                    </div>
+                    <!-- Карточка тарифа 3 -->
+                    <div class="bg-gray-800 rounded-lg shadow-lg p-6 transform hover:scale-105 transition-transform duration-300 border border-gray-700">
+                        <h3 class="text-xl font-bold text-amber-300 mb-2">Пакет "Ночь"</h3>
+                        <p class="text-4xl font-extrabold mb-4">600₽<span class="text-lg font-normal text-gray-400">/с 22:00 до 08:00</span></p>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Любой свободный ПК</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Энергетик в подарок</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Тишина и покой</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция регистрации -->
+            <section id="register" class="mb-20 scroll-mt-20">
+                <div class="max-w-xl mx-auto bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-700">
+                    <h2 class="text-3xl font-bold text-center mb-6 text-amber-400">Быстрая регистрация</h2>
+                    <form id="registrationForm">
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Ваше имя</label>
+                            <input type="text" id="name" name="name" required class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="nickname" class="block text-sm font-medium text-gray-300 mb-1">Игровой никнейм</label>
+                            <input type="text" id="nickname" name="nickname" required class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div class="mb-6">
+                            <label for="phone" class="block text-sm font-medium text-gray-300 mb-1">Номер телефона</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+7 (999) 999-99-99" required class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-amber-500 text-gray-900 font-bold py-3 px-4 rounded-md hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-amber-500 transition-colors duration-300">
+                            Отправить заявку
+                        </button>
+                    </form>
+                    <div id="successMessage" class="hidden mt-4 p-4 bg-green-900/50 border border-green-500 text-green-300 rounded-md text-center">
+                        Спасибо за регистрацию! Мы скоро с вами свяжемся.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция местоположения -->
+            <section id="location" class="scroll-mt-20">
+                <h2 class="text-3xl font-bold text-center mb-10 text-amber-400">Мы находимся здесь</h2>
+                <div class="bg-gray-800 rounded-lg shadow-lg overflow-hidden border border-gray-700">
+                    <!-- Используйте конструктор карт (например, Яндекс.Карты) для создания своей карты и вставьте сюда iframe -->
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A2a4c9e4256c838805f60d47d4e3a38318f75841d99a77038e23a49ab4a1f48d8&amp;source=constructor" width="100%" height="450" frameborder="0"></iframe>
+                </div>
+                <p class="text-center mt-4 text-gray-400">г. Москва, ул. Тверская, д. 1. Ждем вас 24/7!</p>
+            </section>
+
+        </main>
+
+        <!-- Подвал -->
+        <footer class="bg-gray-900 border-t border-amber-500/20 mt-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-400">
+                <p>&copy; 2024 ПК Клуб "CyberSpace". Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Инициализация Telegram Web App
+            const tg = window.Telegram.WebApp;
+            tg.ready();
+
+            const form = document.getElementById('registrationForm');
+            const successMessage = document.getElementById('successMessage');
+            const submitBtn = document.getElementById('submitBtn');
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                // Собираем данные из формы
+                const name = document.getElementById('name').value;
+                const nickname = document.getElementById('nickname').value;
+                const phone = document.getElementById('phone').value;
+
+                // Формируем объект с данными
+                const registrationData = {
+                    name: name,
+                    nickname: nickname,
+                    phone: phone,
+                    source: 'WebAppRegistration'
+                };
+
+                // Отправляем данные боту
+                // Для реальной работы вам понадобится бэкенд, который примет эти данные от Telegram
+                tg.sendData(JSON.stringify(registrationData));
+
+                // Показываем сообщение об успехе и скрываем кнопку
+                // В реальном приложении можно закрыть Web App после отправки
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+                
+                // Пример: закрыть Web App через 3 секунды
+                setTimeout(() => {
+                    tg.close();
+                }, 3000);
+            });
+
+            // Плавный скролл по якорям
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
